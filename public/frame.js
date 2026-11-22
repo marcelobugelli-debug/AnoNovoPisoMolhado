@@ -101,6 +101,20 @@
   const silhouette = `<g fill="#6B5A8E" opacity=".9"><circle cx="540" cy="760" r="170"/><path d="M 200 1620 Q 200 980 540 980 Q 880 980 880 1620 Z"/></g>`;
 
   const FRAMES = [
+    // ================================================== LEVES (borda fina + texto pequeno)
+    ...[['leve-sarah', 'Leve · Sarah 11', () => `${esc(STAR.toUpperCase())} · ${esc(AGE)} ANOS`],
+        ['leve-parabens', 'Leve · Parabéns', () => 'PARABÉNS!']].map(([id, nome, texto]) => ({
+      id, nome,
+      hole: { x: 22, y: 22, w: 1036, h: 1514 },
+      draw() {
+        const hp = holePath(this.hole, 22);
+        return svg(`
+          <linearGradient id="bdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PURPLE}"/><stop offset="1" stop-color="#4A1C86"/></linearGradient>`, `
+          ${paper('url(#bdL)', hp)}
+          <path d="${hp}" fill="none" stroke="${LILAC}" stroke-opacity=".7" stroke-width="2"/>
+          <text x="${W / 2}" y="1590" text-anchor="middle" font-family="${DISP}" font-size="46" letter-spacing="8" fill="#FFFFFF">${texto()}</text>`);
+      },
+    })),
     // ================================================== REALIDADE AUMENTADA (sem textos)
     {
       id: 'ar-sarah', nome: `Ao lado da ${STAR}`, badge: '✨ realidade aumentada', ar: true,
