@@ -665,6 +665,16 @@
   $('fs').onclick = fs;
   addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); });
 
+  // Mantém a tela do computador ligada (impede apagar/bloquear por inatividade) enquanto o telão estiver aberto
+  let wakeLock = null;
+  async function keepAwake() {
+    try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { console.warn('wakeLock', e); }
+  }
+  keepAwake();
+  document.addEventListener('visibilitychange', keepAwake);
+  addEventListener('click', keepAwake); addEventListener('keydown', keepAwake);
+  setInterval(keepAwake, 60000);
+
   // Celular (tela de toque estreita): galeria com rolagem. No computador, o telão segue igual.
   const MOBILE = matchMedia('(pointer: coarse) and (max-width: 1000px)').matches;
   if (MOBILE) return startMobile();
