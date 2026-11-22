@@ -374,7 +374,7 @@
         tiles += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - th * .43).toFixed(1)}" width="${w.toFixed(1)}" height="${(th * .86).toFixed(1)}" rx="1.5" fill="${['#FFFFFF', '#FFB8E2', '#C8A2FF', '#8F84A8', '#5B5072'][lit]}"/>`;
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><line x1="100" y1="0" x2="100" y2="48" stroke="#ffffff88" stroke-width="3"/><defs><clipPath id="dbc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="dbg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2A2140"/><g clip-path="url(#dbc)">${tiles}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#dbg)"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><line x1="100" y1="0" x2="100" y2="48" stroke="#ffffff88" stroke-width="3"/><defs><clipPath id="psDiscoClip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="psDiscoShine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2A2140"/><g clip-path="url(#psDiscoClip)">${tiles}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#psDiscoShine)"/></svg>`;
   }
   // Ícone do mural
   function logoSVG() {
