@@ -1,4 +1,4 @@
-# PainelSarah — Mural de fotos
+# Ano Novo Piso Molhado 2027 — Mural de fotos
 
 Mural de fotos interativo: o telão mostra as fotos e um QR Code; o convidado escaneia, tira uma selfie com a moldura e a foto aparece no telão na hora.
 
@@ -49,13 +49,13 @@ Para testar localmente: `ADMIN_KEY=minhasenha node server.js`.
 
 Na droplet (`servidor-marcelo`):
 
-- Código em `/opt/painelsarah` (fotos em `/opt/painelsarah/data`), serviço `painelsarah` (systemd).
-- Configuração e senha de moderação em `/etc/painelsarah.env` (ver: `grep ADMIN_KEY /etc/painelsarah.env`).
+- Código em `/opt/anonovo` (fotos em `/opt/anonovo/data`), serviço `anonovo` (systemd).
+- Configuração e senha de moderação em `/etc/anonovo.env` (ver: `grep ADMIN_KEY /etc/anonovo.env`).
 - HTTPS pelo Caddy em `/etc/caddy/Caddyfile`.
-- Logs: `journalctl -u painelsarah -f`
+- Logs: `journalctl -u anonovo -f`
 
 Para publicar alterações enviadas ao GitHub, no Web Console da droplet:
 
 ```
-cd /opt/painelsarah && sudo -u mural git pull && systemctl restart painelsarah
+cd /opt/anonovo && sudo -u mural git pull && systemctl restart anonovo
 ```
