@@ -5,71 +5,66 @@
 // =====================================================================
 window.PAINEL = {
   // Nome principal (telão, celular, moldura, título das abas)
-  nome: 'Sarah faz 11 anos',
+  nome: 'Ano Novo Piso Molhado',
 
   // Título que aparece na aba do navegador
-  tituloPagina: 'SARAH FAZ 11 ANOS · Pop Star Party',
+  tituloPagina: 'ANO NOVO PISO MOLHADO · 2027',
 
-  // Aniversariante e idade (aparecem em destaque nas molduras)
-  aniversariante: 'Sarah',
-  idade: 11,
+  // Ano que vai começar (aparece GRANDE no telão, no celular e nas molduras)
+  ano: 2027,
+  // Grupo de amigos
+  grupo: 'Piso Molhado',
+  // Momento da virada (horário de Brasília) para a contagem regressiva do telão
+  virada: '2027-01-01T00:00:00-03:00',
 
-  // Frase curta abaixo do nome no telão
-  subtitulo: 'Pop Star Party 🎤✨',
+  // Compatibilidade com as molduras antigas
+  aniversariante: 'Piso Molhado',
+  idade: '',
+
+  // Frase curta abaixo do título no telão
+  subtitulo: 'Ano Novo Piso Molhado ✨',
 
   // Texto da tela inicial do celular
-  chamada: 'Escolha sua moldura, faça a pose de pop star e apareça no telão na hora.',
+  chamada: 'Tire sua foto, escolha a moldura e apareça no telão da virada!',
 
   // Frases da faixa animada da home do celular
-  faixa: ['Tire sua foto', 'Escolha a moldura', 'Apareça no telão', 'Deixe um recado pra Sarah'],
+  faixa: ['Tire sua foto', 'Grave um vídeo', 'Deixe um recado', 'Feliz 2027!'],
 
   // Mensagem que aparece no telão quando chega uma foto nova
-  agradecimento: 'Obrigado por vir celebrar com a Sarah! 💖',
+  agradecimento: 'Feliz 2027, Piso Molhado! 🥂',
 
   // Texto da tela final do celular, depois de enviar
-  enviado: 'Sua foto já está no telão da festa. Agora é só curtir! 💖',
+  enviado: 'Sua foto já está no telão. Feliz Ano Novo! 🥂',
 
-  // Texto pequeno das molduras. Deixe '' para usar o padrão.
+  // Texto pequeno das molduras
   moldura: {
-    linha1: 'POP STAR PARTY',
+    linha1: 'ANO NOVO PISO MOLHADO',
     linha2: '',
   },
 
-  // Cores: destaque (botões, QR Code, moldura) e fundos
+  // Cores: dourado, prata e branco sobre preto
   cores: {
-    destaque: '#FF2E93',      // rosa choque
-    destaqueClaro: '#C8A2FF', // lilás
-    destaqueEscuro: '#7B2CBF', // roxo
-    fundoTelao: '#0A0612',    // preto
-    texto: '#1E1B2E',
+    destaque: '#D4AF37',      // dourado
+    destaqueClaro: '#E5E4E2', // prata clara
+    destaqueEscuro: '#8C7A3E', // dourado escuro
+    fundoTelao: '#07070A',    // preto
+    texto: '#14141A',
   },
 
-  // Artes (imagens em public/img). Usadas nas molduras, no telão e na home do celular.
-  artes: {
-    avatar: '/img/sarah-avatar.jpg',        // rosto da aniversariante (cabeçalhos)
-    aniversariante: '/img/sarah.jpg',       // moldura "Com a Sarah" e vitrine
-    grupo: '/img/popstars.jpg',             // telão (tela inicial e vitrine)
-    faixaGrupo: '/img/popstars-linha.jpg',  // moldura "Pop Stars" (grupo lado a lado)
-    dupla: '/img/sarah-dupla.jpg',          // vitrine do telão
-    recorteAniversariante: '/img/sarah-recorte.webp', // Sarah sem fundo (realidade aumentada)
-    recorteGrupo: '/img/grupo-recorte.webp',           // grupo sem fundo (realidade aumentada)
-  },
-
-  // Palquinho do telão (canto superior direito): fotos que a luz vai mostrando, uma de cada vez
-  palco: ['/img/sarah.jpg', '/img/sarah-dupla.jpg', '/img/popstars-linha.jpg'],
-
-  // Fotos que ficam girando no fundo (home do celular e telão)
-  fundo: ['/img/sarah.jpg', '/img/sarah-dupla.jpg'],
+  // Sem artes de pessoas neste site
+  artes: {},
+  palco: [],
+  fundo: [],
 
   // Nome do arquivo quando o convidado salva a foto
-  arquivoFoto: 'festa-da-sarah',
+  arquivoFoto: 'ano-novo-piso-molhado-2027',
 
-  // Figurinhas que o convidado pode colocar na foto
-  figurinhas: ['🎤', '🎧', '💖', '✨', '⭐', '🎀', '💜', '🩷', '🎶', '💫', '👑', '😎', '🔥', '🦄', '🌈', '🎂', '🥳', '🐱'],
+  // Figurinhas
+  figurinhas: ['🥂', '🍾', '🎆', '🎇', '✨', '⭐', '🌟', '🎉', '🥳', '🕛', '💛', '🤍', '😎', '🔥', '💃', '🕺', '🌊', '💦'],
 
   // Vídeos dos convidados
   video: {
-    texto: 'Sarah faz 11 anos', // inscrição da moldura do vídeo
+    texto: 'Ano Novo Piso Molhado 2027', // inscrição da moldura do vídeo
     maxSegundos: 15,            // duração máxima
     maxMB: 15,                  // tamanho máximo do arquivo
     somNoTelao: true,           // toca com som no telão depois de clicar em "ativar o som"

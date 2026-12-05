@@ -3,8 +3,8 @@
 // Assim o vídeo já sai pronto do celular e o servidor não precisa converter nada.
 (function () {
   const P = window.PAINEL || {};
-  const CFG = Object.assign({ maxSegundos: 15, maxMB: 15, texto: 'Sarah faz 11 anos' }, P.video || {});
-  const K = (P.cores || { destaque: '#FF2E93', destaqueClaro: '#C8A2FF', destaqueEscuro: '#7B2CBF' });
+  const CFG = Object.assign({ maxSegundos: 15, maxMB: 15, texto: 'Ano Novo' }, P.video || {});
+  const K = (P.cores || { destaque: '#D4AF37', destaqueClaro: '#E5E4E2', destaqueEscuro: '#8C7A3E' });
 
   // Qualidade: 720x1280 na maioria dos celulares; 540x960 nos mais fracos. ~4–6 MB / ~3–4 MB em 15 s.
   const fraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;

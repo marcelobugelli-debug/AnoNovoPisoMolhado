@@ -9,7 +9,7 @@
   const PINK = K.destaque, LILAC = K.destaqueClaro, PURPLE = K.destaqueEscuro, INK = '#0A0612';
   const STAR = C.aniversariante || C.nome;
   const AGE = C.idade ? String(C.idade) : '';
-  const TAG = ((C.moldura && C.moldura.linha1) || 'POP STAR PARTY').toUpperCase();
+  const TAG = ((C.moldura && C.moldura.linha1) || C.nome || '').toUpperCase();
   const ART = C.artes || {};
   const DISP = `'PS Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Arial Black', sans-serif`;
   const NEON = `'PS Monoton', 'PS Anton', Impact, sans-serif`;
@@ -100,181 +100,94 @@
   // Silhueta genérica (miniaturas das molduras de realidade aumentada)
   const silhouette = `<g fill="#6B5A8E" opacity=".9"><circle cx="540" cy="760" r="170"/><path d="M 200 1620 Q 200 980 540 980 Q 880 980 880 1620 Z"/></g>`;
 
+  // ---------- Ano Novo: dourado, prata e branco ----------
+  const YEAR = String(C.ano || '2027');
+  const GOLD = K.destaque, SILVER = K.destaqueClaro;
+  const goldDefs = `
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".35" stop-color="#E8C55A"/><stop offset=".6" stop-color="#B8912F"/><stop offset=".85" stop-color="#F6DE8A"/><stop offset="1" stop-color="#9C7A24"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9CBD2"/><stop offset=".7" stop-color="#8E919B"/><stop offset="1" stop-color="#E9EAEE"/></linearGradient>
+    <radialGradient id="night" cx=".5" cy=".15" r="1.1"><stop offset="0" stop-color="#1D1A12"/><stop offset=".55" stop-color="#0B0B0F"/><stop offset="1" stop-color="#050506"/></radialGradient>`;
+  // Fogos de artifício (raios + pontinhos)
+  function burst(cx, cy, r, color, n = 18, seed = 1) {
+    let s2 = seed, out = '';
+    const rnd = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + rnd() * 0.15, r1 = r * (0.25 + rnd() * 0.1), r2 = r * (0.8 + rnd() * 0.2);
+      const x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1, x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2;
+      out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${(r / 60).toFixed(1)}" stroke-linecap="round" opacity=".9"/>`;
+      out += `<circle cx="${(cx + Math.cos(a) * r * 1.08).toFixed(1)}" cy="${(cy + Math.sin(a) * r * 1.08).toFixed(1)}" r="${(r / 42).toFixed(1)}" fill="${color}"/>`;
+    }
+    return out + `<circle cx="${cx}" cy="${cy}" r="${(r / 18).toFixed(1)}" fill="#FFFFFF"/>`;
+  }
+  function confetti(h, seed, count, colors) {
+    let s2 = seed, out = '';
+    const rnd = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < count; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      if (!outside(h, x, y, 14)) continue;
+      const c = colors[Math.floor(rnd() * colors.length)], w = 8 + rnd() * 16, a = Math.round(rnd() * 180);
+      out += rnd() < 0.4 ? `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(w / 3).toFixed(1)}" fill="${c}"/>`
+        : `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(w * 0.4).toFixed(0)}" fill="${c}" transform="rotate(${a} ${x.toFixed(0)} ${y.toFixed(0)})"/>`;
+    }
+    return out;
+  }
+  const outside = (h, x, y, pad = 20) => !(x > h.x - pad && x < h.x + h.w + pad && y > h.y - pad && y < h.y + h.h + pad);
+
   const FRAMES = [
-    // ================================================== LEVES (borda fina + texto pequeno)
-    ...[['leve-sarah', 'Leve · Sarah 11', () => `${esc(STAR.toUpperCase())} · ${esc(AGE)} ANOS`],
-        ['leve-parabens', 'Leve · Parabéns', () => 'PARABÉNS!']].map(([id, nome, texto]) => ({
-      id, nome,
+    // ---------------------------------------------------------------- 1. LEVE DOURADA (grupos)
+    {
+      id: 'leve-dourada', nome: 'Leve dourada',
       hole: { x: 22, y: 22, w: 1036, h: 1514 },
       draw() {
         const hp = holePath(this.hole, 22);
-        return svg(`
-          <linearGradient id="bdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PURPLE}"/><stop offset="1" stop-color="#4A1C86"/></linearGradient>`, `
-          ${paper('url(#bdL)', hp)}
-          <path d="${hp}" fill="none" stroke="${LILAC}" stroke-opacity=".7" stroke-width="2"/>
-          <text x="${W / 2}" y="1590" text-anchor="middle" font-family="${DISP}" font-size="46" letter-spacing="8" fill="#FFFFFF">${texto()}</text>`);
+        return svg(goldDefs, `
+          ${paper('url(#night)', hp)}
+          <path d="${hp}" fill="none" stroke="url(#gold)" stroke-width="4"/>
+          ${spark(330, 1578, 12, GOLD)}${spark(750, 1578, 12, GOLD)}
+          <text x="${W / 2}" y="1592" text-anchor="middle" font-family="${DISP}" font-size="46" letter-spacing="10" fill="url(#gold)">FELIZ ${esc(YEAR)}</text>`);
       },
-    })),
-    // ================================================== REALIDADE AUMENTADA (sem textos)
-    {
-      id: 'ar-sarah', nome: `Ao lado da ${STAR}`, badge: '✨ realidade aumentada', ar: true,
-      dica: `Fique do lado direito da tela para posar com a ${STAR}.`,
-      hole: { x: 0, y: 0, w: W, h: H },
-      bg: () => stageSVG(23),
-      front: [{ key: 'sarahCut', x: -10, y: 520, w: 470, h: 1080, fit: 'contain', align: 'bottom' }],
     },
-    // ================================================== BÁSICA (grupos)
+    // ---------------------------------------------------------------- 2. 2027 GIGANTE
     {
-      id: 'basica', nome: 'Básica (grupo)',
-      hole: { x: 34, y: 34, w: 1012, h: 1456 },
+      id: 'ano-gigante', nome: `${YEAR} gigante`,
+      hole: { x: 40, y: 300, w: 1000, h: 1200 },
       draw() {
-        const hp = holePath(this.hole, 28);
-        return svg(`
-          <linearGradient id="bgBa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PINK}"/><stop offset=".55" stop-color="${PURPLE}"/><stop offset="1" stop-color="${INK}"/></linearGradient>`, `
-          ${paper('url(#bgBa)', hp)}
-          <path d="${hp}" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="4"/>
-          ${spark(110, 1556, 16, '#FFFFFF')}${spark(970, 1556, 16, '#FFFFFF')}
-          <text x="${W / 2}" y="1578" text-anchor="middle" font-family="${DISP}" font-size="64" letter-spacing="10" fill="#FFFFFF">${esc(STAR.toUpperCase())} ${esc(AGE)}</text>`);
+        const h = this.hole, hp = holePath(h, 26);
+        return svg(goldDefs, `
+          ${paper('url(#night)', hp)}
+          ${confetti(h, 7, 70, ['#E8C55A', '#F6DE8A', '#C9CBD2', '#FFFFFF'])}
+          <text x="${W / 2}" y="262" text-anchor="middle" font-family="${DISP}" font-size="300" letter-spacing="10" textLength="900" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#FFF4C2" stroke-width="2">${esc(YEAR)}</text>
+          <path d="${hp}" fill="none" stroke="url(#gold)" stroke-width="6"/>
+          <text x="${W / 2}" y="1574" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="30" letter-spacing="14" fill="url(#silver)">${esc(TAG)}</text>`);
       },
     },
-    // ================================================== MOLDURAS CLÁSSICAS
-    // ---------------------------------------------------------------- POP STARS
+    // ---------------------------------------------------------------- 3. FOGOS
     {
-      id: 'popstars', nome: 'Faixa Pop Stars',
-      hole: { x: 0, y: 0, w: W, h: 1120 },
-      // grupo inteiro (sem cortar ninguém), esfumado no topo e nas laterais
-      layers: [{ key: 'faixa', x: 0, y: 1040, w: W, h: 580, fit: 'contain', align: 'bottom', fadeTop: 110 }],
+      id: 'fogos', nome: 'Fogos',
+      hole: { x: 70, y: 230, w: 940, h: 1160 },
       draw() {
-        const hp = rr(0, 0, W, 1120, 0);
-        return svg(`
-          <radialGradient id="stP" cx=".5" cy=".7" r=".75"><stop offset="0" stop-color="#5B2C9E"/><stop offset=".6" stop-color="#2A1050"/><stop offset="1" stop-color="${INK}"/></radialGradient>
-          <linearGradient id="topP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity=".85"/><stop offset="1" stop-color="${INK}" stop-opacity="0"/></linearGradient>
-          <linearGradient id="beamL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PINK}" stop-opacity=".55"/><stop offset="1" stop-color="${PINK}" stop-opacity="0"/></linearGradient>
-          <linearGradient id="beamR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LILAC}" stop-opacity=".5"/><stop offset="1" stop-color="${LILAC}" stop-opacity="0"/></linearGradient>`, `
-          ${paper('url(#stP)', hp)}
-
-          <linearGradient id="seamP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1050" stop-opacity="0"/><stop offset="1" stop-color="#2A1050" stop-opacity="1"/></linearGradient>
-          <rect x="0" y="960" width="${W}" height="162" fill="url(#seamP)"/>
-`);
-      },
-      top(name, date) {
-        const g = shortName(name).toUpperCase() || 'CONVIDADO VIP';
-        const tw = Math.min(900, g.length * 46 * 0.5 + 120);
-        return svg(`
-          <linearGradient id="botP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity="0"/><stop offset="1" stop-color="${INK}" stop-opacity=".9"/></linearGradient>`, `
-          <g transform="translate(${W / 2} 1010) rotate(-3)" filter="url(#soft)">
-            <rect x="${-tw / 2}" y="-38" width="${tw}" height="76" fill="${PINK}"/>
-            ${big(g, 0, 22, 46, tw - 70, 'fill="#FFFFFF"', 'middle')}
-          </g>
-          <rect x="0" y="1530" width="${W}" height="90" fill="url(#botP)"/>
-          <text x="${W / 2}" y="1596" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="20" letter-spacing="10" fill="#FFFFFF">NA FESTA COM AS POP STARS${date ? ` · ${esc(date)}` : ''}</text>`);
+        const h = this.hole, hp = holePath(h, 30);
+        return svg(goldDefs, `
+          ${paper('url(#night)', hp)}
+          ${burst(150, 130, 120, '#E8C55A', 20, 3)}${burst(930, 110, 95, '#E9EAEE', 18, 5)}${burst(540, 60, 70, '#F6DE8A', 16, 9)}
+          ${burst(110, 1500, 90, '#E9EAEE', 16, 11)}${burst(975, 1490, 110, '#E8C55A', 20, 13)}
+          <path d="${hp}" fill="none" stroke="url(#silver)" stroke-width="5"/>
+          <text x="${W / 2}" y="1490" text-anchor="middle" font-family="${DISP}" font-size="78" letter-spacing="6" fill="url(#gold)">FELIZ ANO NOVO</text>
+          <text x="${W / 2}" y="1560" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="28" letter-spacing="12" fill="#FFFFFFcc">${esc((C.grupo || '').toUpperCase())} · ${esc(YEAR)}</text>`);
       },
     },
-    // ---------------------------------------------------------------- COM A SARAH
+    // ---------------------------------------------------------------- 4. POLAROID PRATA
     {
-      id: 'comsarah', nome: `Polaroid da ${STAR}`,
-      hole: { x: 56, y: 56, w: 968, h: 1010 },
-      layers: [{ key: 'sarah', x: 86, y: 1012, w: 356, h: 400, align: 'top', rot: -6, cx: 264, cy: 1250 }],
+      id: 'polaroid', nome: 'Polaroid prata',
+      hole: { x: 70, y: 70, w: 940, h: 1180 },
       draw() {
-        const h = this.hole, hp = holePath(h, 22);
-        return svg(`
-          <linearGradient id="bgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6FB"/><stop offset="1" stop-color="#F1E6FF"/></linearGradient>
-          <pattern id="dotsC" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="${PINK}" opacity=".25"/></pattern>`, `
-          ${paper('url(#bgC)', hp)}
-          <rect x="${W - 330}" y="${H - 150}" width="330" height="150" fill="url(#dotsC)"/>
-          <path d="${hp}" fill="none" stroke="${INK}" stroke-width="4"/>
-          <g transform="rotate(-6 264 1250)" filter="url(#soft)">
-            <rect x="64" y="990" width="400" height="520" fill="#FFFFFF"/>
-            <text x="264" y="1474" text-anchor="middle" font-family="${DISP}" font-size="42" letter-spacing="2" fill="${INK}">A ANIVERSARIANTE</text>
-          </g>`);
-      },
-      top(name, date) {
-        return svg('', `
-          ${tape(254, 990, 170, 46, -12, LILAC, '', '#fff')}
-          <text x="${W - 56}" y="1132" text-anchor="end" font-family="${SANS}" font-weight="800" font-size="24" letter-spacing="9" fill="${PURPLE}">EU + A</text>
-          ${big(STAR.toUpperCase(), W - 52, 1318, fit(STAR, 500, 168, 0.47), 500, `fill="${PINK}"`, 'end')}
-          <rect x="${W - 476}" y="1350" width="420" height="6" fill="${INK}"/>
-          ${big(shortName(name).toUpperCase() || 'CONVIDADO VIP', W - 56, 1428, fit(guest(name), 460, 58, 0.47), 460, `fill="${INK}"`, 'end')}
-          <text x="${W - 56}" y="1480" text-anchor="end" font-family="${SANS}" font-weight="700" font-size="19" letter-spacing="5" fill="${PURPLE}">${esc(TAG)} · ${esc(AGE)} ANOS</text>`);
-      },
-    },
-    // ---------------------------------------------------------------- NEON
-    {
-      id: 'neon', nome: 'Neon',
-      hole: { x: 90, y: 330, w: 900, h: 1000 },
-      draw(name, date) {
-        const h = this.hole, hp = holePath(h, 36);
-        const neon = (c, w = 5) => `stroke="${c}" stroke-width="${w}" fill="none" filter="url(#glow)"`;
-        const size = fit(STAR, 640, 200, 0.47), sw = Math.min(640, STAR.length * size * 0.47 + 30);
-        return svg(`
-          <linearGradient id="bm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PINK}" stop-opacity=".5"/><stop offset="1" stop-color="${PINK}" stop-opacity="0"/></linearGradient>
-          <linearGradient id="bm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LILAC}" stop-opacity=".45"/><stop offset="1" stop-color="${LILAC}" stop-opacity="0"/></linearGradient>
-          <clipPath id="outN"><path clip-rule="evenodd" d="M0 0 H${W} V${H} H0 Z ${hp}"/></clipPath>`, `
-          ${paper(INK, hp)}
-          <g clip-path="url(#outN)"><polygon points="760,0 820,0 1240,1620 900,1620" fill="url(#bm1)"/><polygon points="260,0 320,0 160,1620 -180,1620" fill="url(#bm2)"/></g>
-          <text x="66" y="250" font-family="${DISP}" font-size="${size}" textLength="${sw}" lengthAdjust="spacingAndGlyphs" ${neon(PINK, 4)}>${esc(STAR.toUpperCase())}</text>
-          <text x="66" y="250" font-family="${DISP}" font-size="${size}" textLength="${sw}" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#FFFFFF" stroke-width="1.4">${esc(STAR.toUpperCase())}</text>
-          ${AGE ? `<text x="${W - 70}" y="262" text-anchor="end" font-family="${NEON}" font-size="170" fill="#FFFFFF" filter="url(#glow)">${esc(AGE)}</text>` : ''}
-          <text x="70" y="300" font-family="${SANS}" font-weight="800" font-size="24" letter-spacing="14" fill="${LILAC}">${esc(TAG)}</text>
-          <path d="${hp}" ${neon(PINK, 7)}/>
-          <path d="${rr(h.x - 18, h.y - 18, h.w + 36, h.h + 36, 52)}" ${neon(LILAC, 3)} stroke-dasharray="2 14" stroke-linecap="round"/>
-          ${big(shortName(name).toUpperCase() || 'CONVIDADO VIP', W / 2, 1450, fit(guest(name), 900, 84, 0.47), 900, 'fill="#FFFFFF" filter="url(#glow)"', 'middle')}
-          <text x="${W / 2}" y="1508" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="22" letter-spacing="12" fill="${PINK}">ESTEVE AQUI${date ? ` · ${esc(date)}` : ''}</text>`);
-      },
-    },
-    // ---------------------------------------------------------------- BACKSTAGE
-    {
-      id: 'backstage', nome: 'Backstage',
-      hole: { x: 214, y: 150, w: 790, h: 1010 },
-      draw(name, date) {
-        const h = this.hole, hp = holePath(h, 14);
-        const card = rr(40, 40, 1000, 1540, 44);
-        return svg(`
-          <linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PURPLE}"/><stop offset="1" stop-color="${INK}"/></linearGradient>
-          <clipPath id="stripB"><path d="${card}"/></clipPath>`, `
-          <path fill-rule="evenodd" d="${rr(48, 56, 1000, 1540, 44)} ${hp}" fill="#000000" opacity=".35"/>
-          <path fill-rule="evenodd" fill="#FFFFFF" d="${card} ${hp}"/>
-          <path fill-rule="evenodd" fill="url(#bgB)" d="M0 0 H${W} V${H} H0 Z ${card}"/>
-          <g clip-path="url(#stripB)"><rect x="40" y="40" width="148" height="1540" fill="${PINK}"/></g>
-          <rect x="${W / 2 - 70}" y="70" width="140" height="26" rx="13" fill="${INK}" opacity=".85"/>
-          <text transform="translate(146 1520) rotate(-90)" font-family="${DISP}" font-size="96" textLength="1440" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">BACKSTAGE ✦ ALL ACCESS</text>
-          <path d="${hp}" fill="none" stroke="${INK}" stroke-width="3"/>
-          <text x="${h.x}" y="1222" font-family="${SANS}" font-weight="800" font-size="20" letter-spacing="8" fill="#8B84A6">CONVIDADO(A) VIP</text>
-          ${big(shortName(name).toUpperCase() || 'CONVIDADO VIP', h.x - 4, 1310, fit(guest(name), 540, 92, 0.47), 540, `fill="${INK}"`)}
-          ${big(`${STAR.toUpperCase()} ${AGE} TOUR`, h.x, 1392, 58, 520, `fill="${PINK}"`)}
-          <text x="${h.x}" y="1436" font-family="${SANS}" font-weight="700" font-size="20" letter-spacing="6" fill="#8B84A6">${esc(TAG)}${date ? ` · ${esc(date)}` : ''}</text>
-          <g>${barcode(h.x, 1470, 360, 70, INK)}</g>
-          <text x="${h.x + h.w}" y="1430" text-anchor="end" font-family="${DISP}" font-size="230" fill="none" stroke="${LILAC}" stroke-width="5">${esc(AGE)}</text>`);
-      },
-    },
-    // ---------------------------------------------------------------- CAPA
-    {
-      id: 'capa', nome: 'Capa de revista',
-      hole: { x: 0, y: 0, w: W, h: H },
-      draw(name, date) {
-        const mast = fit(STAR, 980, 330, 0.44);
-        const st = 'paint-order="stroke" stroke="#00000055" stroke-width="5" stroke-linejoin="round"';
-        return svg(`
-          <linearGradient id="topS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-          <linearGradient id="botS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient>`, `
-          <rect x="0" y="0" width="${W}" height="420" fill="url(#topS)"/>
-          <rect x="0" y="1120" width="${W}" height="500" fill="url(#botS)"/>
-          <text x="52" y="66" font-family="${SANS}" font-weight="800" font-size="22" letter-spacing="8" fill="#FFFFFF">EDIÇÃO Nº ${esc(AGE || '1')}  ·  ${esc(TAG)}</text>
-          ${big(STAR.toUpperCase(), W / 2, 66 + mast * 0.86, mast, 976, `fill="${PINK}"`, 'middle')}
-          <g transform="translate(56 ${120 + mast * 0.86})">
-            <rect x="0" y="0" width="224" height="46" fill="#FFFFFF"/><text x="112" y="34" text-anchor="middle" font-family="${DISP}" font-size="32" letter-spacing="3" fill="${PINK}">EXCLUSIVO</text>
-            <text x="0" y="118" font-family="${DISP}" font-size="64" fill="#FFFFFF" ${st}>A FESTA</text>
-            <text x="0" y="186" font-family="${DISP}" font-size="64" fill="#FFFFFF" ${st}>DO ANO</text>
-          </g>
-          <g transform="translate(${W - 56} ${300 + mast * 0.6})" text-anchor="end">
-            <text x="0" y="0" font-family="${DISP}" font-size="${AGE ? 150 : 0}" fill="${LILAC}" ${st}>${esc(AGE)}</text>
-            <text x="0" y="52" font-family="${DISP}" font-size="44" fill="#FFFFFF" ${st}>ANOS DE</text>
-            <text x="0" y="100" font-family="${DISP}" font-size="44" fill="#FFFFFF" ${st}>PURO BRILHO</text>
-          </g>
-          <text x="56" y="1388" font-family="${DISP}" font-size="40" letter-spacing="4" fill="${PINK}">NOVA ESTRELA</text>
-          ${big(shortName(name).toUpperCase() || 'CONVIDADO VIP', 52, 1490, fit(guest(name), 760, 116, 0.47), 770, 'fill="#FFFFFF"')}
-          <text x="56" y="1548" font-family="${SANS}" font-weight="700" font-size="22" letter-spacing="6" fill="#FFFFFFcc">${esc(C.nome.toUpperCase())}${date ? ` · ${esc(date)}` : ''}</text>
-          <g transform="translate(860 1424)"><rect width="164" height="132" fill="#FFFFFF"/>${barcode(14, 14, 136, 78, '#111', 3)}<text x="82" y="118" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="16" fill="#111">R$ ${esc(AGE || '1')},00</text></g>`);
+        const h = this.hole, hp = holePath(h, 6);
+        return svg(goldDefs, `
+          ${paper('#FBFAF6', hp)}
+          ${confetti(h, 21, 90, ['#D4AF37', '#E8C55A', '#B7B9C2', '#8E919B'])}
+          <path d="${hp}" fill="none" stroke="#E2DFD6" stroke-width="3"/>
+          <text x="${W / 2}" y="1430" text-anchor="middle" font-family="${DISP}" font-size="150" letter-spacing="8" fill="url(#gold)">${esc(YEAR)}</text>
+          <text x="${W / 2}" y="1520" text-anchor="middle" font-family="${SANS}" font-weight="800" font-size="32" letter-spacing="12" fill="#6E6A60">${esc(TAG)}</text>`);
       },
     },
   ];
@@ -371,14 +284,14 @@
       const th = (Math.PI * r) / rows, cols = Math.max(4, Math.round((2 * rw) / th));
       for (let j = 0; j < cols; j++) {
         const x = cx - rw + (2 * rw * (j + 0.5)) / cols, w = ((2 * rw) / cols) * 0.86, lit = (i * 7 + j * 3) % 5;
-        tiles += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - th * .43).toFixed(1)}" width="${w.toFixed(1)}" height="${(th * .86).toFixed(1)}" rx="1.5" fill="${['#FFFFFF', '#FFB8E2', '#C8A2FF', '#8F84A8', '#5B5072'][lit]}"/>`;
+        tiles += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - th * .43).toFixed(1)}" width="${w.toFixed(1)}" height="${(th * .86).toFixed(1)}" rx="1.5" fill="${['#FFFFFF', '#F6DE8A', '#D4AF37', '#B9B9C2', '#5E5E68'][lit]}"/>`;
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><line x1="100" y1="0" x2="100" y2="48" stroke="#ffffff88" stroke-width="3"/><defs><clipPath id="psDiscoClip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="psDiscoShine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="#2A2140"/><g clip-path="url(#psDiscoClip)">${tiles}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#psDiscoShine)"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><line x1="100" y1="0" x2="100" y2="48" stroke="#ffffff88" stroke-width="3"/><defs><clipPath id="psDiscoClip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><radialGradient id="psDiscoShine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="#202026"/><g clip-path="url(#psDiscoClip)">${tiles}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#psDiscoShine)"/></svg>`;
   }
   // Ícone do mural
   function logoSVG() {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${PINK}"/><text x="50" y="66" text-anchor="middle" font-family="${DISP}" font-size="46" fill="#fff">${esc(AGE || '★')}</text></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${PINK}"/><text x="50" y="62" text-anchor="middle" font-family="${DISP}" font-size="30" fill="#fff">${esc(String(C.ano || '★'))}</text></svg>`;
   }
 
   window.PainelFrame = { W, H, FRAMES, byId, render, frameImage, thumb, arParts, logoSVG, discoSVG, ready };

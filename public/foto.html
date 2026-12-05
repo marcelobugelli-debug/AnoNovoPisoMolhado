@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Monoton&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #FF2E93; --accent-2: #C8A2FF; --accent-deep: #7B2CBF;
-    --fg: #FFFFFF; --bg: #0A0612; --panel: #170D24; --panel-2: #22133A; --line: #3A2557;
-    --muted: #B9A9D6; --pink-soft: #FF8AD0; --cream: var(--bg);
+    --accent: #D4AF37; --accent-2: #E5E4E2; --accent-deep: #8C7A3E;
+    --fg: #FFFFFF; --bg: #07070A; --panel: #121216; --panel-2: #1A1A20; --line: #33333D;
+    --muted: #B9B9C2; --pink-soft: #F6DE8A; --cream: var(--bg);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
@@ -39,7 +39,7 @@
   .slides { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .slides .slide { position: absolute; inset: 0; background-size: cover; background-position: center 18%; opacity: 0; transform: scale(1.06); transition: opacity 1.6s ease, transform 7s ease; }
   .slides .slide.on { opacity: 1; transform: scale(1); }
-  .slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0A0612cc 0%, #0A061266 28%, #0A061299 55%, #0A0612f2 82%); }
+  .slides::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #07070Acc 0%, #07070A66 28%, #07070A99 55%, #07070Af2 82%); }
   .club { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .beam { position: absolute; top: -10%; width: 38vw; max-width: 220px; height: 120%; transform-origin: 50% 0; filter: blur(2px); opacity: .55; mix-blend-mode: screen; }
   .beam.b1 { left: 2%; background: linear-gradient(to bottom, var(--accent), transparent 75%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); animation: sweep 6s ease-in-out infinite alternate; }
@@ -63,12 +63,13 @@
   .disco.avatar { width: 128px; height: 128px; margin-top: 0; border-radius: 50%; padding: 5px; background: conic-gradient(from 200deg, var(--accent), var(--accent-2), #fff, var(--accent)); animation: none; box-shadow: 0 0 40px -4px var(--accent); }
   .disco.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 4px solid var(--bg); }
   @keyframes swing { 50% { transform: rotate(6deg); } }
-  .kicker { margin: 0; display: inline-flex; gap: 8px; align-items: center; font-weight: 800; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent-2); border: 1.5px solid color-mix(in srgb, var(--accent-2) 60%, transparent); padding: 7px 14px; border-radius: 99px; background: #0A061299; backdrop-filter: blur(6px); }
+  .kicker { margin: 0; display: inline-flex; gap: 8px; align-items: center; font-weight: 800; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent-2); border: 1.5px solid color-mix(in srgb, var(--accent-2) 60%, transparent); padding: 7px 14px; border-radius: 99px; background: #07070A99; backdrop-filter: blur(6px); }
   .mega { margin: 0; line-height: .86; font-weight: 400; display: flex; flex-direction: column; align-items: center; }
   .mega .name { font-family: 'Anton', sans-serif; font-size: clamp(76px, 26vw, 140px); letter-spacing: .02em; max-width: 100%; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2.5px #fff; text-shadow: 0 0 30px color-mix(in srgb, var(--accent) 55%, transparent); position: relative; }
-  .mega .name::after { content: attr(data-txt); position: absolute; inset: 0; color: #fff; clip-path: inset(52% 0 0 0); -webkit-text-stroke: 0; background: linear-gradient(90deg, var(--accent), var(--pink-soft), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mega .name::after { content: attr(data-txt); position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0; background: linear-gradient(100deg, #FFF4C2, #E8C55A 35%, #B8912F 55%, #FFFFFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .mega .age { display: flex; align-items: center; gap: 10px; font-family: 'Anton', sans-serif; font-size: clamp(30px, 10vw, 46px); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
-  .mega .age b { font-family: 'Monoton', cursive; font-weight: 400; font-size: 1.8em; line-height: 1; color: #fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--accent), 0 0 38px var(--accent), 0 0 70px var(--accent); animation: flicker 5s infinite; }
+  .mega .age { flex-direction: column; gap: 2px; font-size: clamp(18px, 5.5vw, 26px); letter-spacing: .3em; }
+  .mega .age b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.7em; letter-spacing: .06em; line-height: 1; color: var(--accent); }
   @keyframes flicker { 0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; } 20%, 62% { opacity: .55; } }
   .tagline { margin: 2px 0 0; font-family: 'Anton', sans-serif; font-size: 20px; letter-spacing: .3em; color: #fff; text-transform: uppercase; }
   .tagline span { color: var(--accent); }
@@ -78,7 +79,7 @@
   label.field { text-align: left; display: block; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   input[type=text] {
     width: 100%; margin-top: 8px; padding: 15px 16px; font: inherit; font-size: 18px; font-weight: 600; color: #fff;
-    border: 1.5px solid var(--line); border-radius: 14px; background: #0A0612; outline: none; transition: border-color .2s, box-shadow .2s;
+    border: 1.5px solid var(--line); border-radius: 14px; background: #07070A; outline: none; transition: border-color .2s, box-shadow .2s;
   }
   input[type=text]::placeholder, textarea::placeholder { color: #7D6E99; }
   input[type=text]:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
@@ -89,13 +90,13 @@
     transition: transform .12s ease, box-shadow .2s;
   }
   .btn:active { transform: scale(.97); }
-  .btn-primary { color: #fff; background: linear-gradient(100deg, var(--accent) 0%, #FF5FB7 50%, var(--accent-deep) 100%); box-shadow: 0 0 0 1px #ffffff33 inset, 0 10px 30px -8px color-mix(in srgb, var(--accent) 85%, transparent), 0 0 24px -4px color-mix(in srgb, var(--accent) 60%, transparent); text-transform: uppercase; }
+  .btn-primary { color: #fff; background: linear-gradient(100deg, var(--accent) 0%, #E8C55A 50%, var(--accent-deep) 100%); box-shadow: 0 0 0 1px #ffffff33 inset, 0 10px 30px -8px color-mix(in srgb, var(--accent) 85%, transparent), 0 0 24px -4px color-mix(in srgb, var(--accent) 60%, transparent); text-transform: uppercase; }
   .btn-ghost { background: transparent; color: #fff; border: 1.5px solid var(--line); }
   .btn[disabled] { opacity: .6; pointer-events: none; }
   .btn svg { width: 22px; height: 22px; }
   .cta-big { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(17px, 5.4vw, 22px); letter-spacing: .08em; padding: 17px 18px; white-space: nowrap; }
   /* Escolha foto/vídeo */
-  .modo { display: none; gap: 6px; padding: 4px; border-radius: 999px; background: #0A0612; border: 1px solid var(--line); }
+  .modo { display: none; gap: 6px; padding: 4px; border-radius: 999px; background: #07070A; border: 1px solid var(--line); }
   .modo.on { display: flex; }
   .modo button { flex: 1; border: 0; border-radius: 999px; padding: 10px 8px; background: transparent; color: var(--muted); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
   .modo button.sel { background: color-mix(in srgb, var(--accent) 85%, #000); color: #fff; box-shadow: 0 0 18px -4px var(--accent); }
@@ -204,7 +205,7 @@
   .st-tools.show { display: flex; }
   .st-tools button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; color: #fff; cursor: pointer; }
   .small-label { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
-  textarea { width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-size: 16px; scroll-margin-bottom: 110px; color: #fff; border: 1.5px solid var(--line); border-radius: 14px; background: #0A0612; outline: none; resize: none; min-height: 64px; text-transform: none; letter-spacing: normal; font-weight: 500; }
+  textarea { width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-size: 16px; scroll-margin-bottom: 110px; color: #fff; border: 1.5px solid var(--line); border-radius: 14px; background: #07070A; outline: none; resize: none; min-height: 64px; text-transform: none; letter-spacing: normal; font-weight: 500; }
   textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
   .counter-chars { text-align: right; font-size: 12px; color: var(--muted); margin-top: -8px; }
   .msg-done { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; font-style: italic; color: #fff; text-align: center; display: none; }
@@ -227,10 +228,10 @@
 
   <div class="hero">
     <div class="disco" id="heroRobot"></div>
-    <p class="kicker">✦ <span data-cfg="moldura.linha1">Pop Star Party</span> ✦</p>
+    <p class="kicker">✦ <span>Ano Novo</span> ✦</p>
     <h1 class="mega">
-      <span class="name" id="heroName" data-cfg="aniversariante">Sarah</span>
-      <span class="age">faz <b data-cfg="idade">11</b> anos</span>
+      <span class="name" id="heroName">2027</span>
+      <span class="age">Ano Novo <b id="heroGroup">Piso Molhado</b></span>
     </h1>
     <p class="sub" data-cfg="chamada"></p>
     <div class="glass">
@@ -343,7 +344,7 @@
   <div class="brand"><i></i> <span data-cfg="nome">Mural de Fotos</span></div>
   <div class="result">
     <div class="photo-wrap" id="photoWrap"><img class="photo" id="preview" alt="Sua foto com a moldura" draggable="false"></div>
-    <label class="small-label">Deixe um recado para a Sarah (opcional)
+    <label class="small-label">Deixe um recado (opcional)
       <textarea id="message" maxlength="140" rows="2" placeholder="Escreva uma mensagem…"></textarea>
     </label>
     <div class="counter-chars"><span id="msgCount">0</span>/140</div>
@@ -403,10 +404,10 @@
   if (SLIDES.length > 1) { let k = 0; setInterval(() => { const all = $('slides').children; all[k].classList.remove('on'); k = (k + 1) % all.length; all[k].classList.add('on'); }, 5500); }
   // Home: nome com efeito e faixas animadas
   const P = window.PAINEL;
-  $('heroName').textContent = P.aniversariante || P.nome; $('heroName').dataset.txt = $('heroName').textContent;
+  $('heroGroup').textContent = P.grupo || ''; $('heroName').textContent = String(P.ano || ''); $('heroName').dataset.txt = $('heroName').textContent;
   const tick = (P.faixa || ['Tire sua foto', 'Escolha a moldura', 'Apareça no telão', 'Deixe um recado']).map((t) => `${t} ✦ `).join('');
   $('tick1').textContent = tick.repeat(6);
-  $('tick2').textContent = (`${(P.aniversariante || '').toUpperCase()} FAZ ${P.idade || ''} ✦ POP STAR PARTY ✦ `).repeat(8);
+  $('tick2').textContent = (`FELIZ ${P.ano} ✦ ANO NOVO ${(P.grupo || '').toUpperCase()} ✦ `).repeat(8);
   try { $('name').value = localStorage.getItem('mural-name') || ''; frameId = localStorage.getItem('mural-frame') || frameId; } catch {}
   if (!F.FRAMES.some((f) => f.id === frameId)) frameId = F.FRAMES[0].id;
 

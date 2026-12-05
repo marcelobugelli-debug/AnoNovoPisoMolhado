@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Monoton&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #FF3FA4; --accent-2: #FF8AD0; --accent-deep: #7B2CBF;
+    --accent: #D4AF37; --accent-2: #F6DE8A; --accent-deep: #8C7A3E;
     --bg: #14061F; --ink: #1E1B2E; --text: #F3F2FA; --muted: #B9B5D0;
     --side: clamp(190px, 14vw, 270px);
   }
@@ -24,7 +24,7 @@
   .slides .slide:nth-child(odd) { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
   .slides .slide:nth-child(even) { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent); mask-image: linear-gradient(270deg, #000 55%, transparent); }
   .slides .slide.on { opacity: .75; transform: scale(1); }
-  .slides::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 90% at 50% 50%, #0A061299, #0A0612dd); }
+  .slides::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 90% at 50% 50%, #07070A99, #07070Add); }
   .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
   .b1 { width: 55vw; height: 55vw; left: -15vw; top: -20vw; background: var(--accent); }
   .b2 { width: 45vw; height: 45vw; right: -12vw; bottom: -18vw; background: var(--accent-2); animation-delay: -7s; }
@@ -66,14 +66,25 @@
   .empty .copy small { display: inline-block; color: var(--accent-2); font-weight: 800; letter-spacing: .28em; text-transform: uppercase; font-size: clamp(12px, .95vw, 20px); }
   @keyframes swing { 50% { transform: rotate(6deg); } }
   h1 { margin: 0; line-height: .9; display: flex; align-items: baseline; gap: 1vw; flex-wrap: nowrap; white-space: nowrap; font-weight: 400; }
-  h1 .name { font-family: 'Anton', sans-serif; font-size: clamp(44px, 5.2vw, 130px); letter-spacing: .02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: .16vw #fff; text-shadow: 0 0 2.4vw color-mix(in srgb, var(--accent) 55%, transparent); position: relative; }
-  h1 .name::after { content: attr(data-txt); position: absolute; inset: 0; clip-path: inset(52% 0 0 0); -webkit-text-stroke: 0; background: linear-gradient(90deg, var(--accent), #FF8AD0, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .name { font-family: 'Anton', sans-serif; font-size: clamp(56px, 7vw, 170px); letter-spacing: .02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: .16vw #fff; text-shadow: 0 0 2.4vw color-mix(in srgb, var(--accent) 55%, transparent); position: relative; }
+  h1 .name::after { content: attr(data-txt); position: absolute; inset: 0; -webkit-text-stroke: 0; background: linear-gradient(100deg, #FFF4C2 0%, #E8C55A 30%, #B8912F 50%, #F6DE8A 70%, #FFFFFF 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+  @keyframes shine { to { background-position: -200% 0; } }
   h1 .age { font-family: 'Anton', sans-serif; font-size: clamp(18px, 2vw, 48px); letter-spacing: .1em; text-transform: uppercase; color: #fff; }
-  h1 .age b { font-family: 'Monoton', cursive; font-weight: 400; font-size: 1.9em; line-height: 1; margin: 0 .15em; color: #fff; text-shadow: 0 0 .3vw #fff, 0 0 1vw var(--accent), 0 0 2.2vw var(--accent), 0 0 4vw var(--accent); animation: flicker 5s infinite; }
+  h1 .age { display: flex; flex-direction: column; line-height: 1.05; }
+  h1 .age b { font-weight: 400; color: var(--accent); }
   @keyframes flicker { 0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; } 20%, 62% { opacity: .55; } }
   h1 span { color: var(--accent); }
-  .tag { margin: .8vw 0 0; display: inline-flex; color: var(--accent-2); font-size: clamp(12px, .95vw, 20px); font-weight: 800; letter-spacing: .28em; text-transform: uppercase; border: 1.5px solid color-mix(in srgb, var(--accent-2) 55%, transparent); padding: .45vw 1vw; border-radius: 99px; background: #0A061299; }
-  .counter { text-align: right; margin-top: 7.2vw; margin-left: auto; }
+  .tag { margin: .8vw 0 0; display: inline-flex; color: var(--accent-2); font-size: clamp(12px, .95vw, 20px); font-weight: 800; letter-spacing: .28em; text-transform: uppercase; border: 1.5px solid color-mix(in srgb, var(--accent-2) 55%, transparent); padding: .45vw 1vw; border-radius: 99px; background: #07070A99; }
+  .counter { text-align: right; margin-left: 2vw; }
+  .countdown { margin-left: auto; text-align: center; padding: .7vw 1.6vw; border-radius: 1vw; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); background: #0B0B0Fcc; box-shadow: 0 0 2vw -.6vw var(--accent); }
+  .countdown small { display: block; font-size: clamp(11px, .9vw, 18px); font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--accent-2); }
+  .countdown .cd-time { font-family: 'Anton', sans-serif; font-size: clamp(30px, 3.4vw, 76px); line-height: 1.05; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .countdown.feliz .cd-time { background: linear-gradient(100deg, #FFF4C2, #E8C55A, #FFFFFF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .final10 { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; flex-direction: column; background: radial-gradient(circle, #1D1A12ee, #050506f5); }
+  .final10.on { display: flex; }
+  .final10 b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 44vh; line-height: 1; background: linear-gradient(100deg, #FFF4C2, #E8C55A, #B8912F, #FFFFFF); -webkit-background-clip: text; background-clip: text; color: transparent; animation: tick 1s ease-out infinite; }
+  .final10 small { font-family: 'Anton', sans-serif; font-size: 5vh; letter-spacing: .3em; color: #fff; text-transform: uppercase; }
+  @keyframes tick { from { transform: scale(1.25); opacity: .4; } 30% { transform: scale(1); opacity: 1; } }
   /* Marca d'água no canto superior direito: as artes girando sob as luzes, sem moldura */
   .ministage { position: absolute; right: -2vw; top: -2.4vw; width: 40vw; height: 27vw; z-index: 0; pointer-events: none;
     -webkit-mask-image: radial-gradient(closest-side at 55% 45%, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side at 55% 45%, #000 45%, transparent 100%); }
@@ -180,7 +191,7 @@
   .mhead .mdisco { width: 34px; flex: none; }
   .mhead .mdisco svg { width: 100%; display: block; }
   .mhead .mt { flex: 1; min-width: 0; line-height: 1; }
-  .mhead .mt b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .02em; text-transform: uppercase; background: linear-gradient(90deg, var(--accent), #FF8AD0, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mhead .mt b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .02em; text-transform: uppercase; background: linear-gradient(90deg, var(--accent), #F6DE8A, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .mhead .mt small { display: block; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); }
   .mhead .mc { text-align: right; line-height: 1; }
   .mhead .mc b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 26px; color: #fff; }
@@ -213,7 +224,7 @@
 <div id="mob" aria-live="polite">
   <div class="mhead">
     <div class="mdisco" id="mDisco"></div>
-    <div class="mt"><b id="mTitle">Sarah faz 11</b><small id="mSub">Pop Star Party</small></div>
+    <div class="mt"><b id="mTitle">2027</b><small id="mSub">Ano Novo</small></div>
     <div class="mc"><b id="mCount">0</b><small>no mural</small></div>
   </div>
   <div class="mgrid" id="mGrid"></div>
@@ -237,15 +248,13 @@
         <div class="logo" id="logo" hidden style="display:none"></div>
         <div class="disco" id="disco"></div>
         <div>
-          <h1><span class="name" id="wallName">Sarah</span><span class="age">faz<b id="wallAge">11</b>anos</span></h1>
+          <h1><span class="name" id="wallName">2027</span><span class="age" id="wallSub">Ano Novo <b>Piso Molhado</b></span></h1>
           <p class="tag"><span class="live" id="live"><i></i> <span data-cfg="subtitulo"></span></span></p>
         </div>
       </div>
-      <div class="ministage" id="ministage" aria-hidden="true">
-        <div class="ms-beam l"></div><div class="ms-beam r"></div><div class="ms-beam c"></div>
-        <div class="ms-floor"></div>
-        <div class="ms-card" id="msCard"></div>
-        <i class="ms-tw" style="left:8%;top:20%"></i><i class="ms-tw" style="right:10%;top:12%;animation-delay:.8s"></i><i class="ms-tw" style="right:22%;bottom:30%;animation-delay:1.5s"></i>
+      <div class="countdown" id="countdown">
+        <small id="cdLabel">Faltam para 2027</small>
+        <div class="cd-time" id="cdTime">--:--:--</div>
       </div>
       <div class="counter"><b id="count">0</b><small>participantes</small></div>
     </header>
@@ -274,6 +283,7 @@
   </aside>
 </div>
 
+<div class="final10" id="final10"><small id="f10label">Contagem final</small><b id="f10num">10</b></div>
 <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
 <button class="side-btn" id="sideBtn" title="Mostrar/esconder QR Code (tecla Q)">◀ QR Code</button>
 
@@ -303,16 +313,41 @@
   const ARTES = P.artes || {};
   $('disco').innerHTML = window.PainelFrame.discoSVG();
   // Palquinho: alterna as artes sob a luz
-  const PALCO = P.palco || [];
-  if (!PALCO.length) $('ministage').style.display = 'none';
-  PALCO.forEach((u, i) => { const im = new Image(); im.src = u; im.alt = ''; if (i === 0) im.className = 'on'; $('msCard').appendChild(im); });
-  if (PALCO.length > 1) { let m = 0; setInterval(() => { const all = $('msCard').children; all[m].classList.remove('on'); m = (m + 1) % all.length; all[m].classList.add('on'); }, 5000); }
+  // ---------- Contagem regressiva para a virada ----------
+  const VIRADA = new Date(P.virada || `${P.ano}-01-01T00:00:00-03:00`).getTime();
+  let comemorou = false;
+  const pad = (n) => String(n).padStart(2, '0');
+  function tickCountdown() {
+    const ms = VIRADA - Date.now();
+    if (ms > 0) {
+      const t = Math.ceil(ms / 1000), d = Math.floor(t / 86400), h = Math.floor((t % 86400) / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+      $('cdLabel').textContent = `Faltam para ${P.ano}`;
+      $('cdTime').textContent = d > 0 ? `${d}d ${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(h)}:${pad(m)}:${pad(sec)}`;
+      $('countdown').classList.remove('feliz');
+      // últimos 10 segundos em tela cheia
+      if (t <= 10) { $('final10').classList.add('on'); $('f10num').textContent = t; } else $('final10').classList.remove('on');
+    } else {
+      $('countdown').classList.add('feliz');
+      $('cdLabel').textContent = `Ano Novo ${P.grupo || ''}`;
+      $('cdTime').textContent = `FELIZ ${P.ano}!`;
+      if (!comemorou && ms > -60000) {
+        comemorou = true;
+        $('f10num').textContent = P.ano; $('f10label').textContent = 'Feliz Ano Novo!';
+        $('final10').classList.add('on');
+        let n = 0; const go = () => { celebrate(); if (++n < 6) setTimeout(go, 2500); }; go();
+        setTimeout(() => $('final10').classList.remove('on'), 15000);
+      } else if (ms <= -60000) $('final10').classList.remove('on');
+    }
+  }
+  setTimeout(() => { tickCountdown(); setInterval(tickCountdown, 250); }, 0);
+
+  const PALCO = [];
   // Fotos da aniversariante girando no fundo do telão
   (P.fundo || []).forEach((u, i) => { const d = document.createElement('div'); d.className = 'slide' + (i === 0 ? ' on' : ''); d.style.backgroundImage = `url("${u}")`; $('slides').appendChild(d); });
   if ((P.fundo || []).length > 1) { let k = 0; setInterval(() => { const all = $('slides').children; all[k].classList.remove('on'); k = (k + 1) % all.length; all[k].classList.add('on'); }, 8000); }
-  $('wallName').textContent = (P.aniversariante || P.nome); $('wallName').dataset.txt = $('wallName').textContent;
-  if (P.idade) $('wallAge').textContent = P.idade; else document.querySelector('h1 .age').style.display = 'none';
-  $('ticker').textContent = ([`${(P.aniversariante || '').toUpperCase()} FAZ ${P.idade || ''}`, 'POP STAR PARTY', 'ESCANEIE O QR CODE', 'TIRE SUA FOTO', 'DEIXE UM RECADO', 'APAREÇA NO TELÃO'].join(' ✦ ') + ' ✦ ').repeat(6);
+  $('wallName').textContent = String(P.ano || '2027'); $('wallName').dataset.txt = $('wallName').textContent;
+  $('wallSub').querySelector('b').textContent = P.grupo || '';
+  $('ticker').textContent = ([`FELIZ ${P.ano}`, `ANO NOVO ${(P.grupo || '').toUpperCase()}`, 'ESCANEIE O QR CODE', 'TIRE SUA FOTO', 'GRAVE UM VÍDEO', 'APAREÇA NO TELÃO'].join(' ✦ ') + ' ✦ ').repeat(6);
 
   let photos = [];            // todas, mais nova primeiro
   let shown = [];             // ids exibidos no mural, na ordem dos cards
@@ -362,7 +397,7 @@
     wall.innerHTML = '';
     $('count').textContent = photos.length;
     if (!photos.length) {
-      wall.innerHTML = `<div class="empty">${(P.artes && P.artes.grupo) ? `<img class="art" src="${P.artes.grupo}" alt="">` : `<div class="bot">${window.PainelFrame.discoSVG()}</div>`}<div class="copy"><small>✦ ${escapeHtml(P.moldura && P.moldura.linha1 || 'Pop Star Party')} ✦</small><div class="big">Seja o primeiro a aparecer aqui!</div><p>Escaneie o QR Code ao lado e tire sua foto 📸</p></div></div>`;
+      wall.innerHTML = `<div class="empty">${(P.artes && P.artes.grupo) ? `<img class="art" src="${P.artes.grupo}" alt="">` : `<div class="bot">${window.PainelFrame.discoSVG()}</div>`}<div class="copy"><small>✦ ${escapeHtml(P.moldura && P.moldura.linha1 || 'Ano Novo')} ✦</small><div class="big">Seja o primeiro a aparecer aqui!</div><p>Escaneie o QR Code ao lado e tire sua foto 📸</p></div></div>`;
       shown = [];
       return;
     }
@@ -493,7 +528,7 @@
 
   // ---------- Fogos de artifício ----------
   function fireworks() {
-    const K = window.PAINEL.cores; const colors = [K.destaqueClaro, '#FFD27A', '#FF8FB1', '#7EE0C3', '#FFFFFF'];
+    const K = window.PAINEL.cores; const colors = [K.destaqueClaro, '#FFD27A', '#F6DE8A', '#C9CBD2', '#FFFFFF'];
     for (let n = 0; n < 6; n++) {
       setTimeout(() => {
         cv.width = cv.width || innerWidth; cv.height = cv.height || innerHeight;
@@ -563,7 +598,7 @@
   }
   // Artes que aparecem de vez em quando na vitrine, entre as fotos dos convidados
   const ART_SLIDES = [
-    ['grupo', 'Pop Star Party', `${P.aniversariante || ''} faz ${P.idade || ''}!`],
+    ['grupo', 'Ano Novo', `Feliz ${P.ano}!`],
     ['aniversariante', 'A aniversariante', P.aniversariante || ''],
     ['dupla', 'Hoje é dia de brilhar', `${P.aniversariante || ''} ✦ ${P.idade || ''} anos`],
   ].filter(([k]) => (P.artes || {})[k]).map(([k, kicker, title]) => ({ id: 'art-' + k, url: P.artes[k], kicker, title, art: true }));
@@ -683,8 +718,8 @@
   function startMobile() {
     document.body.classList.add('m');
     $('mDisco').innerHTML = window.PainelFrame.discoSVG();
-    $('mTitle').textContent = `${P.aniversariante || P.nome}${P.idade ? ' faz ' + P.idade : ''}`;
-    $('mSub').textContent = (P.moldura && P.moldura.linha1) || 'Pop Star Party';
+    $('mTitle').textContent = String(P.ano || '');
+    $('mSub').textContent = `Ano Novo ${P.grupo || ''}`;
     let list = [], cur = -1;
     const thumb = (p) => (isVid(p) ? p.poster : p.url);
     function item(p, fresh) {
